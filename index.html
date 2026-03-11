@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>C'est Cherife Todo</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header surface">
+      <div class="branding">
+        <p class="branding-kicker">C'est Cherife</p>
+        <h1>Todo App</h1>
+      </div>
+      <button
+        type="button"
+        class="icon-button"
+        data-theme-toggle
+        aria-label="Switch to dark theme"
+        aria-pressed="false"
+      >
+        <span aria-hidden="true">◐</span>
+      </button>
+    </header>
+
+    <main class="app-main">
+      <section class="composer surface" aria-labelledby="composer-title">
+        <h2 id="composer-title">Add Task</h2>
+        <form class="composer-form" data-task-form>
+          <div class="field">
+            <label for="task-input">Task</label>
+            <input
+              id="task-input"
+              name="task"
+              type="text"
+              placeholder="What do you need to do?"
+              autocomplete="off"
+              data-task-input
+            >
+          </div>
+
+          <button
+            type="button"
+            class="notes-toggle"
+            data-notes-toggle
+            aria-expanded="false"
+            aria-controls="composer-notes-panel"
+          >
+            Add notes
+          </button>
+
+          <div class="field notes-panel" id="composer-notes-panel" data-notes-panel hidden>
+            <label for="notes-input">Notes</label>
+            <textarea
+              id="notes-input"
+              name="notes"
+              rows="3"
+              placeholder="Optional details"
+              data-notes-input
+            ></textarea>
+          </div>
+
+          <button type="submit" class="primary-button" data-add-task>
+            Add Task
+          </button>
+        </form>
+      </section>
+
+      <section class="controls surface" aria-labelledby="controls-title">
+        <div class="controls-header">
+          <h2 id="controls-title">Search &amp; Filter</h2>
+          <button
+            type="button"
+            class="icon-button search-toggle"
+            data-search-toggle
+            aria-label="Show search"
+            aria-expanded="false"
+            aria-controls="task-search-panel"
+          >
+            <span aria-hidden="true">⌕</span>
+          </button>
+        </div>
+
+        <div class="field search-panel" id="task-search-panel" data-search-panel hidden>
+          <label for="search-input">Search tasks</label>
+          <input
+            id="search-input"
+            name="search"
+            type="search"
+            placeholder="Search tasks"
+            data-search-input
+          >
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter-button is-active" aria-pressed="true" data-filter="all">
+            All
+          </button>
+          <button type="button" class="filter-button" aria-pressed="false" data-filter="active">
+            Active
+          </button>
+          <button type="button" class="filter-button" aria-pressed="false" data-filter="completed">
+            Completed
+          </button>
+        </div>
+      </section>
+
+      <section class="task-region" aria-labelledby="tasks-title">
+        <h2 id="tasks-title">Tasks</h2>
+        <ul class="task-list surface" data-task-list aria-live="polite"></ul>
+
+        <div class="empty-state" data-empty-state>
+          <p class="empty-brand">C&rsquo;est Cherife</p>
+          <p class="empty-title">No task yet</p>
+          <p class="empty-copy">Start by adding your first task above.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer surface">
+      <p><span data-task-count>0</span> <span data-task-count-label>tasks left</span></p>
+      <button type="button" class="ghost-button" data-clear-completed>Clear Completed</button>
+    </footer>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
